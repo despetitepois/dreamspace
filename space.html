@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Space</title>
+</head>
+<body>
+  <style>
+     body {
+      height: 100vh;
+      display: cover;
+      justify-content: center;
+      align-items: center;
+      background-image: url('asset/img/background.jpg');
+      margin: 0;
+      padding: 0;
+      background-size: cover;   
+      background-repeat: no-repeat;
+      background-position: center top;  
+    background-attachment: fixed;
+    background-color: #80c8ff; 
+    }
+
+    .navbar {
+  background: linear-gradient(180deg, white, #4bff4b);
+  padding: 15px 20px;
+    }
+
+    .navbar ul {
+        list-style: none;
+        display: flex;           /* bikin horizontal */
+        gap: 30px;               /* jarak antar menu */
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar a {
+        color: black;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        transition: 0.3s;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .navbar a:hover {
+    color: #ff4bae;
+        }
+    </style>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="timer.html">Study Time</a></li>
+            <li><a href="todolist.html">To-Do List</a></li>
+            <li><a href="">Study Space</a></li>
+        </ul>
+    </nav>
+
+<style>
+  .calendar-box {
+      width: 320px;
+      background: rgba(255,255,255,0.85);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px auto;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      font-family: 'Courier New', monospace;
+      backdrop-filter: blur(6px);
+  }
+
+  .calendar-header {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+  }
+
+  .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      font-size: 14px;
+  }
+
+  .calendar-grid div {
+      padding: 8px;
+      background: white;
+      border-radius: 8px;
+  }
+
+  .day-name {
+      font-weight: bold;
+      background: #d8ffd8;
+  }
+
+  .today {
+      background: #4bff4b !important;
+      font-weight: bold;
+      color: white;
+  }
+
+  .agenda-box {
+      width: 330px;
+      background: white;
+      margin: 20px auto;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .agenda-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .agenda-item {
+      display: flex;
+      justify-content: space-between;
+      background: #f3f3f3;
+      padding: 8px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+
+    .delete-btn {
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      padding: 3px 6px;
+    }
+
+    .add-box {
+      display: flex;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+
+    .add-btn {
+      padding: 6px 10px;
+      border: none;
+      background: #4bff4b;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+
+  .agenda-title {
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ff4bae;
+  }
+
+  #selectedDate {
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+  }
+
+</style>
+
+<div class="calendar-box">
+  <div class="calendar-header">
+      <span id="monthName"></span>
+      <span id="yearNum"></span>
+  </div>
+  <div class="calendar-grid" id="calendarDays"></div>
+</div>
+
+<div class="agenda-box">
+  <div class="agenda-title">Agenda Tanggal: <span id="selectedDate">...</span></div>
+
+  <div id="agendaList"></div>
+
+  <div class="add-box">
+    <input type="text" id="agendaInput" placeholder="Tambah agenda...">
+    <button class="add-btn" onclick="addAgenda()">Add</button>
+  </div>
+</div>
+<script>
+const monthNames = [
+  "Januari","Februari","Maret","April","Mei","Juni",
+  "Juli","Agustus","September","Oktober","November","Desember"
+];
+
+const today = new Date();
+const month = today.getMonth();
+const year = today.getFullYear();
+
+document.getElementById("monthName").textContent = monthNames[month];
+document.getElementById("yearNum").textContent = year;
+
+const calendar = document.getElementById("calendarDays");
+
+const dayNames = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+
+dayNames.forEach(day => {
+    const div = document.createElement("div");
+    div.textContent = day;
+    div.classList.add("day-name");
+    calendar.appendChild(div);
+});
+
+const firstDay = new Date(year, month, 1).getDay();
+const lastDate = new Date(year, month + 1, 0).getDate();
+
+// Fill empty slots
+for (let i = 0; i < firstDay; i++) {
+    calendar.appendChild(document.createElement("div"));
+}
+
+// Fill calendar days
+for (let date = 1; date <= lastDate; date++) {
+    const div = document.createElement("div");
+    div.textContent = date;
+
+    if (date === today.getDate()) {
+        div.classList.add("today");
+    }
+
+    div.onclick = () => selectDate(date);
+    calendar.appendChild(div);
+}
+
+let selected = null;
+const selectedDateText = document.getElementById("selectedDate");
+const agendaList = document.getElementById("agendaList");
+
+// Load existing agenda
+let agendaData = JSON.parse(localStorage.getItem("agenda")) || {};
+
+function selectDate(date) {
+    selected = date;
+    selectedDateText.textContent = `${date} ${monthNames[month]} ${year}`;
+    showAgenda();
+}
+
+function showAgenda() {
+    agendaList.innerHTML = "";
+
+    if (!agendaData[selected]) return;
+
+    // Show each agenda item
+    agendaData[selected].forEach((item, index) => {
+        const row = document.createElement("div");
+        row.classList.add("agenda-item");
+
+        row.innerHTML = `
+            <span>${item}</span>
+            <button class="delete-btn" onclick="deleteAgenda(${index})">X</button>
+        `;
+
+        agendaList.appendChild(row);
+    });
+}
+
+function addAgenda() {
+    if (!selected) return alert("Pilih tanggal dulu!");
+    const text = document.getElementById("agendaInput").value.trim();
+    if (text === "") return;
+
+    if (!agendaData[selected]) agendaData[selected] = [];
+    agendaData[selected].push(text);
+
+    saveAgenda();
+    document.getElementById("agendaInput").value = "";
+    showAgenda();
+}
+
+function deleteAgenda(index) {
+    agendaData[selected].splice(index, 1);
+    saveAgenda();
+    showAgenda();
+}
+
+function saveAgenda() {
+    localStorage.setItem("agenda", JSON.stringify(agendaData));
+    autoDeletePastAgenda();
+}
+
+function autoDeletePastAgenda() {
+    const currentDate = today.getDate();
+
+    for (let d in agendaData) {
+        if (Number(d) < currentDate) {
+            delete agendaData[d];
+        }
+    }
+
+    localStorage.setItem("agenda", JSON.stringify(agendaData));
+}
+
+autoDeletePastAgenda();
+</script>
+
+</body>
+</html>

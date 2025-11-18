@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+</head>
+<body>
+    <style>
+    body {
+      height: 100vh;
+      display: cover;
+      justify-content: center;
+      align-items: center;
+      background-image: url('asset/img/background.jpg');
+      margin: 0;
+      padding: 0;
+      background-size: cover;  
+      background-repeat: no-repeat;
+      background-position: center top;   
+    background-attachment: fixed; 
+    background-color: #80c8ff; 
+    }
+    .navbar {
+      background: linear-gradient(180deg, white, #4bff4b);
+      padding: 15px 20px;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;               
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar a {
+      color: black;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: 0.3s;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .navbar a:hover {
+    color: #ff4bae;
+    }
+
+    .timer-container {
+      width: 400px;
+      margin: 60px auto;
+      background: rgba(255,255,255,0.85);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    .time-display {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      transition: 0.2s;
+    }
+
+    .plus-btn, .minus-btn {
+      background:linear-gradient(180deg, white,#4bff4b);
+      font-weight: 600;
+    }
+
+    .plus-btn:hover, .minus-btn:hover {
+      background: #00ff00
+    }
+
+    .start-btn {
+      background: linear-gradient(180deg,white,#4ba8ff);
+      color: rgb(0, 0, 0);
+      font-weight: 600;
+    }
+    .start-btn:hover {
+      background: #008cff;
+    }
+
+    .reset-btn {
+      background:linear-gradient(180deg,white,#ff4bae);
+      color: black;
+      font-weight: 600;
+    }
+    .reset-btn:hover {
+      background: #ff008c;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 15px;
+}
+
+    .pause-btn, .resume-btn {
+      background: #ffaa2b;
+      color: black;
+      font-weight: 600;
+}
+
+    .pause-btn:hover, .resume-btn:hover {
+    background: #ff8c00;
+}
+
+
+</style>
+
+  <nav class="navbar">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="timer.html">Study Time</a></li>
+          <li><a href="todolist.html">To-Do List</a></li>
+          <li><a href="space.html">Study Space</a></li>
+        </ul>
+    </nav>
+
+    <div class="timer-container">
+      <div class="time-display" id="display">00:00:00</div>
+
+      <div class="controls">
+          <button class="minus-btn" onclick="changeTime(-600)">- 10 Min</button>
+          <button class="plus-btn" onclick="changeTime(600)">+ 10 Min</button>
+      </div>
+
+      <button class="start-btn" onclick="startTimer()">Start</button>
+      <button class="reset-btn" onclick="resetTimer()">Reset</button>
+      <button class="pause-btn" onclick="pauseTimer()">Pause</button>
+      <button class="resume-btn" onclick="resumeTimer()">Resume</button>
+  </div>
+
+  
+
+<script>
+    let totalSeconds = 0;
+    let timerInterval = null;
+    let running = false;
+
+    function updateDisplay() {
+        let hrs = Math.floor(totalSeconds / 3600);
+        let mins = Math.floor((totalSeconds % 3600) / 60);
+        let secs = totalSeconds % 60;
+
+        document.getElementById("display").textContent =
+            String(hrs).padStart(2, '0') + ":" +
+            String(mins).padStart(2, '0') + ":" +
+            String(secs).padStart(2, '0');
+    }
+
+    function changeTime(amount) {
+        totalSeconds += amount;
+        if (totalSeconds < 0) totalSeconds = 0;
+        updateDisplay();
+    }
+
+    function startTimer() {
+        if (!running) {
+            running = true;
+            timerInterval = setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    updateDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    running = false;
+                    alert("Waktu habis!");
+                }
+            }, 1000);
+        }
+    }
+
+    function resetTimer() {
+        clearInterval(timerInterval);
+        running = false;
+        totalSeconds = 0;
+        updateDisplay();
+    }
+
+function pauseTimer() {
+    if (running) {
+        clearInterval(timerInterval);
+        running = false;
+    }
+}
+
+function resumeTimer() {
+    if (!running && totalSeconds > 0) {
+        startTimer(); // panggil lagi start, tapi running masih false
+    }
+}
+
+</script>
+
+</body>
+</html>

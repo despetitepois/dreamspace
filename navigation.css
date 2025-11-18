@@ -1,0 +1,22 @@
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(to botton, #4bff4b, white);
+}
+
+ul li {
+    float: right;
+}
+
+ul li a {
+    display: block;
+    color: #ff4bae;
+    padding: 14 px 16 px;
+    text-decoration: none;
+}
+
+ul li a:hover {
+    background: linear-gradient(to bottom, #ff4bae, white);
+}
